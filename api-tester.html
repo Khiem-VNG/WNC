@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actor API Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .api-section {
+            margin: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            padding: 15px 20px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .get { background-color: #4CAF50; }
+        .post { background-color: #2196F3; }
+        .put { background-color: #FF9800; }
+        .delete { background-color: #f44336; }
+
+        .method-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-right: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .endpoint-content {
+            padding: 20px;
+            background: #fafafa;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .response-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .response-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .response-status {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .status-200, .status-201 { background-color: #d4edda; color: #155724; }
+        .status-204 { background-color: #cce7ff; color: #004085; }
+        .status-400, .status-404, .status-500 { background-color: #f8d7da; color: #721c24; }
+
+        .response-body {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .description {
+            background: #e8f4f8;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .loading {
+            display: none;
+            color: #666;
+            font-style: italic;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .api-section {
+                margin: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Actor API Tester</h1>
+            <p>Test your RESTful Actor Management API endpoints</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Base URL: http://localhost:3000</p>
+        </div>
+
+        <!-- GET All Actors -->
+        <div class="api-section">
+            <div class="endpoint-header get">
+                <span class="method-badge">GET</span>
+                /api/actors
+            </div>
+            <div class="endpoint-content">
+                <div class="description">
+                    <strong>Description:</strong> Retrieve all actors from the database
+                </div>
+                <button class="btn" onclick="getAllActors()">Send Request</button>
+                <div class="loading" id="loading-get-all">Sending request...</div>
+                <div class="response-section" id="response-get-all" style="display: none;">
+                    <div class="response-header">Response:</div>
+                    <div class="response-status" id="status-get-all"></div>
+                    <div class="response-body" id="body-get-all"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GET Actor by ID -->
+        <div class="api-section">
+            <div class="endpoint-header get">
+                <span class="method-badge">GET</span>
+                /api/actors/{id}
+            </div>
+            <div class="endpoint-content">
+                <div class="description">
+                    <strong>Description:</strong> Retrieve a specific actor by their ID
+                </div>
+                <div class="form-group">
+                    <label for="actor-id-get">Actor ID:</label>
+                    <input type="number" id="actor-id-get" placeholder="Enter actor ID (e.g., 1)" min="1">
+                </div>
+                <button class="btn" onclick="getActorById()">Send Request</button>
+                <div class="loading" id="loading-get-id">Sending request...</div>
+                <div class="response-section" id="response-get-id" style="display: none;">
+                    <div class="response-header">Response:</div>
+                    <div class="response-status" id="status-get-id"></div>
+                    <div class="response-body" id="body-get-id"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST Create Actor -->
+        <div class="api-section">
+            <div class="endpoint-header post">
+                <span class="method-badge">POST</span>
+                /api/actors
+            </div>
+            <div class="endpoint-content">
+                <div class="description">
+                    <strong>Description:</strong> Create a new actor in the database
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="first-name-post">First Name:</label>
+                        <input type="text" id="first-name-post" placeholder="Enter first name" maxlength="45">
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name-post">Last Name:</label>
+                        <input type="text" id="last-name-post" placeholder="Enter last name" maxlength="45">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="last-update-post">Last Update:</label>
+                    <input type="datetime-local" id="last-update-post">
+                </div>
+                <div class="form-group">
+                    <label for="json-body-post">JSON Body Preview:</label>
+                    <textarea id="json-body-post" readonly></textarea>
+                </div>
+                <button class="btn" onclick="createActor()">Send Request</button>
+                <div class="loading" id="loading-post">Sending request...</div>
+                <div class="response-section" id="response-post" style="display: none;">
+                    <div class="response-header">Response:</div>
+                    <div class="response-status" id="status-post"></div>
+                    <div class="response-body" id="body-post"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PUT Update Actor -->
+        <div class="api-section">
+            <div class="endpoint-header put">
+                <span class="method-badge">PUT</span>
+                /api/actors/{id}
+            </div>
+            <div class="endpoint-content">
+                <div class="description">
+                    <strong>Description:</strong> Update an existing actor's information
+                </div>
+                <div class="form-group">
+                    <label for="actor-id-put">Actor ID:</label>
+                    <input type="number" id="actor-id-put" placeholder="Enter actor ID to update" min="1">
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="first-name-put">First Name:</label>
+                        <input type="text" id="first-name-put" placeholder="Enter first name" maxlength="45">
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name-put">Last Name:</label>
+                        <input type="text" id="last-name-put" placeholder="Enter last name" maxlength="45">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="last-update-put">Last Update:</label>
+                    <input type="datetime-local" id="last-update-put">
+                </div>
+                <div class="form-group">
+                    <label for="json-body-put">JSON Body Preview:</label>
+                    <textarea id="json-body-put" readonly></textarea>
+                </div>
+                <button class="btn" onclick="updateActor()">Send Request</button>
+                <div class="loading" id="loading-put">Sending request...</div>
+                <div class="response-section" id="response-put" style="display: none;">
+                    <div class="response-header">Response:</div>
+                    <div class="response-status" id="status-put"></div>
+                    <div class="response-body" id="body-put"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DELETE Actor -->
+        <div class="api-section">
+            <div class="endpoint-header delete">
+                <span class="method-badge">DELETE</span>
+                /api/actors/{id}
+            </div>
+            <div class="endpoint-content">
+                <div class="description">
+                    <strong>Description:</strong> Delete an actor from the database
+                </div>
+                <div class="form-group">
+                    <label for="actor-id-delete">Actor ID:</label>
+                    <input type="number" id="actor-id-delete" placeholder="Enter actor ID to delete" min="1">
+                </div>
+                <button class="btn" onclick="deleteActor()">Send Request</button>
+                <div class="loading" id="loading-delete">Sending request...</div>
+                <div class="response-section" id="response-delete" style="display: none;">
+                    <div class="response-header">Response:</div>
+                    <div class="response-status" id="status-delete"></div>
+                    <div class="response-body" id="body-delete"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BASE_URL = 'http://localhost:3000';
+
+        // Set current datetime for datetime inputs
+        function setCurrentDateTime() {
+            const now = new Date();
+            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            document.getElementById('last-update-post').value = localDateTime;
+            document.getElementById('last-update-put').value = localDateTime;
+        }
+
+        // Update JSON preview for POST
+        function updatePostJson() {
+            const firstName = document.getElementById('first-name-post').value;
+            const lastName = document.getElementById('last-name-post').value;
+            const lastUpdate = document.getElementById('last-update-post').value;
+            
+            const jsonBody = {
+                first_name: firstName,
+                last_name: lastName,
+                last_update: lastUpdate ? new Date(lastUpdate).toISOString() : ''
+            };
+            
+            document.getElementById('json-body-post').value = JSON.stringify(jsonBody, null, 2);
+        }
+
+        // Update JSON preview for PUT
+        function updatePutJson() {
+            const firstName = document.getElementById('first-name-put').value;
+            const lastName = document.getElementById('last-name-put').value;
+            const lastUpdate = document.getElementById('last-update-put').value;
+            
+            const jsonBody = {
+                first_name: firstName,
+                last_name: lastName,
+                last_update: lastUpdate ? new Date(lastUpdate).toISOString() : ''
+            };
+            
+            document.getElementById('json-body-put').value = JSON.stringify(jsonBody, null, 2);
+        }
+
+        // Add event listeners for real-time JSON updates
+        document.addEventListener('DOMContentLoaded', function() {
+            setCurrentDateTime();
+            
+            // POST form listeners
+            ['first-name-post', 'last-name-post', 'last-update-post'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updatePostJson);
+            });
+            
+            // PUT form listeners
+            ['first-name-put', 'last-name-put', 'last-update-put'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updatePutJson);
+            });
+            
+            // Initial JSON update
+            updatePostJson();
+            updatePutJson();
+        });
+
+        // Show loading and hide response
+        function showLoading(operation) {
+            document.getElementById(`loading-${operation}`).style.display = 'block';
+            document.getElementById(`response-${operation}`).style.display = 'none';
+        }
+
+        // Hide loading and show response
+        function showResponse(operation, status, body) {
+            document.getElementById(`loading-${operation}`).style.display = 'none';
+            document.getElementById(`response-${operation}`).style.display = 'block';
+            
+            const statusElement = document.getElementById(`status-${operation}`);
+            statusElement.textContent = `Status: ${status}`;
+            statusElement.className = `response-status status-${status}`;
+            
+            document.getElementById(`body-${operation}`).textContent = body;
+        }
+
+        // Generic API call function
+        async function makeApiCall(method, url, body = null, operation) {
+            showLoading(operation);
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+                
+                const response = await fetch(url, options);
+                let responseBody = '';
+                
+                if (response.status !== 204) {
+                    responseBody = await response.text();
+                    try {
+                        const jsonResponse = JSON.parse(responseBody);
+                        responseBody = JSON.stringify(jsonResponse, null, 2);
+                    } catch (e) {
+                        // If not JSON, keep as text
+                    }
+                } else {
+                    responseBody = 'No content (successful deletion)';
+                }
+                
+                showResponse(operation, response.status, responseBody);
+                
+            } catch (error) {
+                showResponse(operation, 'ERROR', `Network Error: ${error.message}\n\nMake sure your API server is running on ${BASE_URL}`);
+            }
+        }
+
+        // API Functions
+        function getAllActors() {
+            makeApiCall('GET', `${BASE_URL}/api/actors`, null, 'get-all');
+        }
+
+        function getActorById() {
+            const id = document.getElementById('actor-id-get').value;
+            if (!id) {
+                alert('Please enter an Actor ID');
+                return;
+            }
+            makeApiCall('GET', `${BASE_URL}/api/actors/${id}`, null, 'get-id');
+        }
+
+        function createActor() {
+            const firstName = document.getElementById('first-name-post').value;
+            const lastName = document.getElementById('last-name-post').value;
+            const lastUpdate = document.getElementById('last-update-post').value;
+            
+            if (!firstName || !lastName || !lastUpdate) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const body = {
+                first_name: firstName,
+                last_name: lastName,
+                last_update: new Date(lastUpdate).toISOString()
+            };
+            
+            makeApiCall('POST', `${BASE_URL}/api/actors`, body, 'post');
+        }
+
+        function updateActor() {
+            const id = document.getElementById('actor-id-put').value;
+            const firstName = document.getElementById('first-name-put').value;
+            const lastName = document.getElementById('last-name-put').value;
+            const lastUpdate = document.getElementById('last-update-put').value;
+            
+            if (!id || !firstName || !lastName || !lastUpdate) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const body = {
+                first_name: firstName,
+                last_name: lastName,
+                last_update: new Date(lastUpdate).toISOString()
+            };
+            
+            makeApiCall('PUT', `${BASE_URL}/api/actors/${id}`, body, 'put');
+        }
+
+        function deleteActor() {
+            const id = document.getElementById('actor-id-delete').value;
+            if (!id) {
+                alert('Please enter an Actor ID');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete actor with ID ${id}?`)) {
+                makeApiCall('DELETE', `${BASE_URL}/api/actors/${id}`, null, 'delete');
+            }
+        }
+    </script>
+</body>
+</html>

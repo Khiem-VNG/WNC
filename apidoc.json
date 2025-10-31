@@ -1,0 +1,136 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Actor API",
+    "version": "1.0.0",
+    "description": "REST API for managing actors.\n\nNotes:\n- All timestamps use ISO 8601 format.\n- Validation errors (HTTP 400) come from middleware.\n- Ensure code sets status before res.json and uses correct primary key 'id'."
+  },
+  "servers": [
+    { "url": "http://localhost:3000", "description": "Local development server" }
+  ],
+  "tags": [
+    { "name": "Actors", "description": "Actor management operations" }
+  ],
+  "paths": {
+    "/actors": {
+      "get": {
+        "tags": ["Actors"],
+        "summary": "List actors",
+        "description": "Retrieve all actors.",
+        "responses": {
+          "200": {
+            "description": "List of actors",
+            "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Actor"}}}}
+          },
+          "500": {"description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      },
+      "post": {
+        "tags": ["Actors"],
+        "summary": "Create a new actor",
+        "description": "Create a new actor record.",
+        "requestBody": {
+          "required": true,
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ActorCreate"}}}
+        },
+        "responses": {
+          "201": {"description": "Actor created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Actor"}}}},
+          "400": {"description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidationError"}}}},
+          "500": {"description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    },
+    "/actors/{id}": {
+      "parameters": [
+        {"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}, "description": "Actor primary key"}
+      ],
+      "get": {
+        "tags": ["Actors"],
+        "summary": "Get actor by ID",
+        "responses": {
+          "200": {"description": "Actor found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Actor"}}}},
+          "404": {"description": "Actor not found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "500": {"description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      },
+      "put": {
+        "tags": ["Actors"],
+        "summary": "Update an actor",
+        "description": "Update fields of an existing actor.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ActorUpdate"}}}},
+        "responses": {
+          "200": {"description": "Actor updated", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Actor"}}}},
+          "400": {"description": "Validation error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidationError"}}}},
+          "404": {"description": "Actor not found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "500": {"description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      },
+      "delete": {
+        "tags": ["Actors"],
+        "summary": "Delete an actor",
+        "responses": {
+          "204": {"description": "Actor deleted (no content)"},
+          "404": {"description": "Actor not found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "500": {"description": "Internal server error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Actor": {
+        "type": "object",
+        "required": ["id", "first_name", "last_name", "last_update"],
+        "properties": {
+          "id": {"type": "integer", "example": 5},
+          "first_name": {"type": "string", "example": "PENELOPE"},
+          "last_name": {"type": "string", "example": "GUINESS"},
+          "last_update": {"type": "string", "format": "date-time", "example": "2025-10-07T12:34:56Z"}
+        }
+      },
+      "ActorCreate": {
+        "type": "object",
+        "required": ["first_name", "last_name"],
+        "properties": {
+          "first_name": {"type": "string", "minLength": 1, "example": "JOHN"},
+          "last_name": {"type": "string", "minLength": 1, "example": "DOE"},
+          "last_update": {"type": "string", "format": "date-time", "example": "2025-10-07T09:15:00Z"}
+        }
+      },
+      "ActorUpdate": {
+        "type": "object",
+        "properties": {
+          "first_name": {"type": "string", "example": "JANE"},
+          "last_name": {"type": "string", "example": "DOE"},
+          "last_update": {"type": "string", "format": "date-time", "example": "2025-10-07T09:15:00Z"}
+        },
+        "description": "Provide one or more fields to update."
+      },
+      "Error": {
+        "type": "object",
+        "properties": {"error": {"type": "string", "example": "Actor not found"}}
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {"type": "string", "example": "first_name"},
+                "message": {"type": "string", "example": "first_name is required"}
+              }
+            }
+          }
+        },
+        "example": {
+          "errors": [
+            {"field": "first_name", "message": "first_name is required"},
+            {"field": "last_name", "message": "last_name is required"}
+          ]
+        }
+      }
+    }
+  }
+}

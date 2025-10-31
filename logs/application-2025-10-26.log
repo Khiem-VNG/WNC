@@ -1,0 +1,34 @@
+{"body":{},"duration":"7ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:31:41","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 73bd804f-85a0-4bce-be63-d750e4115768 - 10ms","timestamp":"2025-10-26 10:31:41"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:31:43","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 b4e06bc8-23f3-4f37-9f59-2f8f9d37479e - 1ms","timestamp":"2025-10-26 10:31:43"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:31:45","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 3a76d95c-8b8b-41be-b5c1-b0f4f0f2b2db - 1ms","timestamp":"2025-10-26 10:31:45"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:31:46","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 78e101d8-b30f-412c-a984-937e0f264a53 - 1ms","timestamp":"2025-10-26 10:31:46"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:32:03","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 3c670c0d-ad0b-4103-8833-5f9548269c6f - 2ms","timestamp":"2025-10-26 10:32:03"}
+{"body":{},"duration":"0ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:32:04","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 9abdd46e-72a3-4c35-8fd7-a45e8984cc84 - 1ms","timestamp":"2025-10-26 10:32:04"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:33:16","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 cad56423-2817-454b-80cf-3f2c2f66630b - 1ms","timestamp":"2025-10-26 10:33:16"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:33:24","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 cfb93b0b-f940-428d-855e-46b94b6927f6 - 1ms","timestamp":"2025-10-26 10:33:24"}
+{"body":{},"duration":"1ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:33:32","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 b852394d-e367-4a2f-acfb-d2c148f2c21f - 1ms","timestamp":"2025-10-26 10:33:32"}
+{"body":{},"duration":"0ms","level":"warn","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":401,"timestamp":"2025-10-26 10:33:34","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:401 21c1ec53-ab5b-44f9-b5f6-035d85a178a4 - 1ms","timestamp":"2025-10-26 10:33:34"}
+{"body":{},"duration":"5ms","level":"warn","message":"Request handled","method":"GET","params":{},"query":{},"status":404,"timestamp":"2025-10-26 10:54:39","url":"/api/auth/register"}
+{"level":"info","message":"GET URL:/api/auth/register IP:::1 UA:PostmanRuntime/7.49.0 Status:404 a1528c02-eaae-4dca-a091-90e4c4249207 - 5ms","timestamp":"2025-10-26 10:54:39"}
+{"body":{},"duration":"2ms","level":"error","message":"Request handled","method":"POST","params":{},"query":{},"status":500,"timestamp":"2025-10-26 10:54:52","url":"/api/auth/register"}
+{"level":"info","message":"POST URL:/api/auth/register IP:::1 UA:PostmanRuntime/7.49.0 Status:500 8ad8ad2d-6984-40c8-9220-8f69a3ec0144 - 2ms","timestamp":"2025-10-26 10:54:52"}
+{"body":{"password":"***REDACTED***","username":"khiemvu"},"duration":"479ms","level":"error","message":"Request handled","method":"POST","params":{},"query":{},"status":500,"timestamp":"2025-10-26 10:56:15","url":"/api/auth/register"}
+{"level":"info","message":"POST URL:/api/auth/register IP:::1 UA:PostmanRuntime/7.49.0 Status:500 49f5310d-8692-42c3-9c98-ba7d0f0e3bbe - 278ms","timestamp":"2025-10-26 10:56:15"}
+{"body":{"password":"***REDACTED***","username":"khiemvu"},"duration":"45ms","level":"error","message":"Request handled","method":"POST","params":{},"query":{},"status":500,"timestamp":"2025-10-26 10:59:44","url":"/api/auth/register"}
+{"level":"info","message":"POST URL:/api/auth/register IP:::1 UA:PostmanRuntime/7.49.0 Status:500 57ff1111-b133-4925-be2d-48021715576b - 40ms","timestamp":"2025-10-26 10:59:44"}
+{"body":{"password":"***REDACTED***","username":"khiemvu"},"duration":"48ms","level":"info","message":"Request handled","method":"POST","params":{},"query":{},"status":201,"timestamp":"2025-10-26 11:00:54","url":"/api/auth/register"}
+{"level":"info","message":"POST URL:/api/auth/register IP:::1 UA:PostmanRuntime/7.49.0 Status:201 badadcca-4377-4af9-b900-1ab201bd036b - 43ms","timestamp":"2025-10-26 11:00:54"}
+{"body":{"password":"***REDACTED***","username":"khiemvu"},"duration":"9ms","level":"info","message":"Request handled","method":"POST","params":{},"query":{},"status":200,"timestamp":"2025-10-26 11:01:26","url":"/api/auth/login"}
+{"level":"info","message":"POST URL:/api/auth/login IP:::1 UA:PostmanRuntime/7.49.0 Status:200 0b7ef188-4a9f-4fdd-8313-f61f768a9f0e - 8ms","timestamp":"2025-10-26 11:01:26"}
+{"body":{},"duration":"22ms","level":"info","message":"Request handled","method":"GET","params":{"id":"1"},"query":{},"status":200,"timestamp":"2025-10-26 11:02:03","url":"/api/actors/1"}
+{"level":"info","message":"GET URL:/api/actors/1 IP:::1 UA:PostmanRuntime/7.49.0 Status:200 9eed58cc-9b76-4c69-895a-194e1a13f692 - 22ms","timestamp":"2025-10-26 11:02:03"}
